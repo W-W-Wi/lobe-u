@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #e91e63;
+        }
+
+        button {
+            font-size: 1.5em;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #yes {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        #no {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+        }
+
+        #cat {
+            display: none;
+            margin-top: 20px;
+        }
+
+        #cat img {
+            border-radius: 20px;
+            width: 200px;
+            height: auto;
+        }
+
+        #try-again {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .success {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 20, 147, 0.9);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .heart {
+            font-size: 5em;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        div p {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #e91e63;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Will you be my valentine? 🌹</h1>
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+        <div id="cat">
+            <img src="images/cat.jpeg" alt="Crying Cat">
+            <p>Stop messing with me! 😾</p>
+            <button id="try-again">Try Again</button>
+        </div>
+    </div>
+    <div class="success" id="success">
+        <div class="heart">❤️</div>
+        <h2>I love you so much baby! ❤️</h2>
+    </div>
+    <script>
+        const yesBtn = document.getElementById('yes');
+        const noBtn = document.getElementById('no');
+        const cat = document.getElementById('cat');
+        const tryAgainBtn = document.getElementById('try-again');
+        const success = document.getElementById('success');
+        const container = document.querySelector('.container');
+
+        let timer;
+        let autoHideTimer;
+
+        function startTimer() {
+            timer = setTimeout(() => {
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                cat.style.display = 'block';
+                autoHideTimer = setTimeout(() => {
+                    cat.style.display = 'none';
+                    yesBtn.style.display = 'inline-block';
+                    noBtn.style.display = 'inline-block';
+                    noBtn.style.position = 'static';
+                    startTimer();
+                }, 4000);
+            }, 4000);
+        }
+
+        startTimer();
+
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            clearTimeout(timer);
+            container.style.display = 'none';
+            success.style.display = 'flex';
+        });
+
+        tryAgainBtn.addEventListener('click', () => {
+            clearTimeout(autoHideTimer);
+            cat.style.display = 'none';
+            yesBtn.style.display = 'inline-block';
+            noBtn.style.display = 'inline-block';
+            noBtn.style.position = 'static';
+            startTimer();
+        });
+        
+    </script>
+</body>
+
+</html>
